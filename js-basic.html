@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaScript 基础知识练习</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Microsoft YaHei", Arial, sans-serif;
+      background: #f0f2f5;
+      color: #333;
+      padding: 30px;
+    }
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 30px;
+      font-size: 28px;
+    }
+    .section {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+    .section-header {
+      background: #2c3e50;
+      color: #fff;
+      padding: 12px 20px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+    .section-header span {
+      background: #e74c3c;
+      color: #fff;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 13px;
+      margin-right: 8px;
+    }
+    .section-body {
+      padding: 20px;
+    }
+    pre {
+      background: #1e1e1e;
+      color: #d4d4d4;
+      border-radius: 6px;
+      padding: 16px;
+      font-size: 14px;
+      line-height: 1.7;
+      overflow-x: auto;
+      margin-bottom: 12px;
+    }
+    .keyword  { color: #569cd6; }
+    .string   { color: #ce9178; }
+    .comment  { color: #6a9955; font-style: italic; }
+    .number   { color: #b5cea8; }
+    .func     { color: #dcdcaa; }
+    .output-box {
+      background: #ecf8f1;
+      border-left: 4px solid #27ae60;
+      border-radius: 0 6px 6px 0;
+      padding: 12px 16px;
+      font-size: 14px;
+      line-height: 1.8;
+      white-space: pre-wrap;
+      font-family: Consolas, monospace;
+    }
+    .output-box .label {
+      font-weight: bold;
+      color: #16a085;
+    }
+  </style>
+</head>
+<body>
+
+<h1>JavaScript 基础知识练习</h1>
+
+<!-- ① 变量的定义 -->
+<div class="section">
+  <div class="section-header"><span>①</span>变量的定义</div>
+  <div class="section-body">
+    <pre><span class="comment">// 使用 var、let、const 三种方式声明变量</span>
+<span class="keyword">var</span>   name    = <span class="string">"黄倩香"</span>;          <span class="comment">// 函数作用域，可重复声明</span>
+<span class="keyword">let</span>   age     = <span class="number">20</span>;               <span class="comment">// 块级作用域，可修改</span>
+<span class="keyword">const</span> school  = <span class="string">"广州华商学院"</span>;      <span class="comment">// 块级作用域，不可重新赋值</span>
+
+age = <span class="number">21</span>;                          <span class="comment">// let 允许修改</span>
+<span class="comment">// school = "其他学校";             // ❌ const 不可重新赋值，会报错</span>
+
+<span class="func">document.getElementById</span>(<span class="string">"out1"</span>).innerHTML =
+  <span class="string">"name = "</span> + name + <span class="string">"\nage  = "</span> + age + <span class="string">"\nschool = "</span> + school;</pre>
+    <div class="output-box" id="out1"></div>
+  </div>
+</div>
+
+<!-- ② 变量类型 -->
+<div class="section">
+  <div class="section-header"><span>②</span>变量类型</div>
+  <div class="section-body">
+    <pre><span class="comment">// JavaScript 有 7 种基本数据类型</span>
+<span class="keyword">let</span> strVal  = <span class="string">"Hello JS"</span>;           <span class="comment">// String</span>
+<span class="keyword">let</span> numVal  = <span class="number">3.14</span>;                <span class="comment">// Number</span>
+<span class="keyword">let</span> boolVal = <span class="keyword">true</span>;               <span class="comment">// Boolean</span>
+<span class="keyword">let</span> nullVal = <span class="keyword">null</span>;               <span class="comment">// Null</span>
+<span class="keyword">let</span> undefVal;                      <span class="comment">// Undefined</span>
+<span class="keyword">let</span> objVal  = { x: <span class="number">1</span>, y: <span class="number">2</span> };     <span class="comment">// Object</span>
+<span class="keyword">let</span> arrVal  = [<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>];       <span class="comment">// Array（特殊对象）</span>
+
+<span class="keyword">let</span> result = <span class="string">""</span>;
+[strVal, numVal, boolVal, nullVal, undefVal, objVal, arrVal].forEach(<span class="keyword">function</span>(v) {
+  result += <span class="string">"typeof "</span> + <span class="func">JSON.stringify</span>(v) + <span class="string">" → "</span> + <span class="keyword">typeof</span> v + <span class="string">"\n"</span>;
+});</pre>
+    <div class="output-box" id="out2"></div>
+  </div>
+</div>
+
+<!-- ③ 表达式 -->
+<div class="section">
+  <div class="section-header"><span>③</span>表达式</div>
+  <div class="section-body">
+    <pre><span class="comment">// 算术、比较、逻辑、三元表达式</span>
+<span class="keyword">let</span> a = <span class="number">10</span>, b = <span class="number">3</span>;
+
+<span class="keyword">let</span> arith   = <span class="string">`${a} + ${b} = ${a+b}，${a} % ${b} = ${a%b}，${a}**${b} = ${a**b}`</span>;
+<span class="keyword">let</span> compare = <span class="string">`10 == "10" → ${<span class="number">10</span> == <span class="string">"10"</span>}，10 === "10" → ${<span class="number">10</span> === <span class="string">"10"</span>}`</span>;
+<span class="keyword">let</span> logic   = <span class="string">`true && false → ${<span class="keyword">true</span> &amp;&amp; <span class="keyword">false</span>}，!true → ${!<span class="keyword">true</span>}`</span>;
+<span class="keyword">let</span> ternary = a > b ? <span class="string">"a 大于 b"</span> : <span class="string">"a 不大于 b"</span>;</pre>
+    <div class="output-box" id="out3"></div>
+  </div>
+</div>
+
+<!-- ④ 流程控制 -->
+<div class="section">
+  <div class="section-header"><span>④</span>流程控制</div>
+  <div class="section-body">
+    <pre><span class="comment">// if-else、switch、for 循环、while 循环</span>
+<span class="keyword">let</span> score = <span class="number">85</span>;
+<span class="keyword">let</span> grade;
+
+<span class="comment">// if - else if - else</span>
+<span class="keyword">if</span> (score >= <span class="number">90</span>)      grade = <span class="string">"优秀"</span>;
+<span class="keyword">else if</span> (score >= <span class="number">80</span>) grade = <span class="string">"良好"</span>;
+<span class="keyword">else if</span> (score >= <span class="number">60</span>) grade = <span class="string">"及格"</span>;
+<span class="keyword">else</span>                  grade = <span class="string">"不及格"</span>;
+
+<span class="comment">// switch</span>
+<span class="keyword">let</span> day = <span class="keyword">new</span> <span class="func">Date</span>().<span class="func">getDay</span>();
+<span class="keyword">let</span> dayName;
+<span class="keyword">switch</span>(day) {
+  <span class="keyword">case</span> <span class="number">0</span>: dayName = <span class="string">"星期日"</span>; <span class="keyword">break</span>;
+  <span class="keyword">case</span> <span class="number">1</span>: dayName = <span class="string">"星期一"</span>; <span class="keyword">break</span>;
+  <span class="keyword">case</span> <span class="number">2</span>: dayName = <span class="string">"星期二"</span>; <span class="keyword">break</span>;
+  <span class="keyword">case</span> <span class="number">3</span>: dayName = <span class="string">"星期三"</span>; <span class="keyword">break</span>;
+  <span class="keyword">case</span> <span class="number">4</span>: dayName = <span class="string">"星期四"</span>; <span class="keyword">break</span>;
+  <span class="keyword">case</span> <span class="number">5</span>: dayName = <span class="string">"星期五"</span>; <span class="keyword">break</span>;
+  <span class="keyword">default</span>: dayName = <span class="string">"星期六"</span>;
+}
+
+<span class="comment">// for 循环求和 1~10</span>
+<span class="keyword">let</span> sum = <span class="number">0</span>;
+<span class="keyword">for</span> (<span class="keyword">let</span> i = <span class="number">1</span>; i <= <span class="number">10</span>; i++) sum += i;
+
+<span class="comment">// while 循环输出偶数</span>
+<span class="keyword">let</span> evens = [], n = <span class="number">1</span>;
+<span class="keyword">while</span> (n <= <span class="number">10</span>) {
+  <span class="keyword">if</span> (n % <span class="number">2</span> === <span class="number">0</span>) evens.<span class="func">push</span>(n);
+  n++;
+}</pre>
+    <div class="output-box" id="out4"></div>
+  </div>
+</div>
+
+<!-- ⑤ 函数 -->
+<div class="section">
+  <div class="section-header"><span>⑤</span>函数</div>
+  <div class="section-body">
+    <pre><span class="comment">// 函数声明、函数表达式、箭头函数、默认参数、递归</span>
+
+<span class="comment">// 1. 函数声明</span>
+<span class="keyword">function</span> <span class="func">greet</span>(name) {
+  <span class="keyword">return</span> <span class="string">"你好，"</span> + name + <span class="string">"！欢迎学习 JavaScript。"</span>;
+}
+
+<span class="comment">// 2. 函数表达式</span>
+<span class="keyword">const</span> <span class="func">square</span> = <span class="keyword">function</span>(x) { <span class="keyword">return</span> x * x; };
+
+<span class="comment">// 3. 箭头函数</span>
+<span class="keyword">const</span> <span class="func">add</span> = (x, y) => x + y;
+
+<span class="comment">// 4. 默认参数</span>
+<span class="keyword">function</span> <span class="func">power</span>(base, exp = <span class="number">2</span>) {
+  <span class="keyword">return</span> Math.<span class="func">pow</span>(base, exp);
+}
+
+<span class="comment">// 5. 递归：计算阶乘</span>
+<span class="keyword">function</span> <span class="func">factorial</span>(n) {
+  <span class="keyword">return</span> n <= <span class="number">1</span> ? <span class="number">1</span> : n * <span class="func">factorial</span>(n - <span class="number">1</span>);
+}</pre>
+    <div class="output-box" id="out5"></div>
+  </div>
+</div>
+
+<script>
+  // =============================================
+  // ① 变量的定义
+  // =============================================
+  var   name2   = "黄倩香";
+  let   age     = 20;
+  const school  = "广州华商学院";
+  age = 21;
+
+  document.getElementById("out1").textContent =
+    "name   = " + name2 + "\n" +
+    "age    = " + age   + "\n" +
+    "school = " + school;
+
+  // =============================================
+  // ② 变量类型
+  // =============================================
+  let strVal   = "Hello JS";
+  let numVal   = 3.14;
+  let boolVal  = true;
+  let nullVal  = null;
+  let undefVal;
+  let objVal   = { x: 1, y: 2 };
+  let arrVal   = [10, 20, 30];
+
+  let typeResult = "";
+  let samples = [strVal, numVal, boolVal, nullVal, undefVal, objVal, arrVal];
+  let labels  = ["strVal","numVal","boolVal","nullVal","undefVal","objVal","arrVal"];
+  for (let i = 0; i < samples.length; i++) {
+    typeResult += labels[i] + " (" + JSON.stringify(samples[i]) + ")  →  typeof = \"" + typeof samples[i] + "\"\n";
+  }
+  document.getElementById("out2").textContent = typeResult;
+
+  // =============================================
+  // ③ 表达式
+  // =============================================
+  let a = 10, b = 3;
+  let exprResult =
+    "【算术表达式】\n" +
+    "  a + b = " + (a + b) + "\n" +
+    "  a - b = " + (a - b) + "\n" +
+    "  a * b = " + (a * b) + "\n" +
+    "  a / b = " + (a / b).toFixed(2) + "\n" +
+    "  a % b = " + (a % b) + "\n" +
+    "  a**b  = " + Math.pow(a, b) + "\n\n" +
+    "【比较表达式】\n" +
+    "  10 == \"10\"  → " + (10 == "10")  + "  （宽松相等，类型转换）\n" +
+    "  10 === \"10\" → " + (10 === "10") + "  （严格相等，不转换）\n" +
+    "  a > b       → " + (a > b) + "\n\n" +
+    "【逻辑表达式】\n" +
+    "  true && false → " + (true && false) + "\n" +
+    "  true || false → " + (true || false) + "\n" +
+    "  !true         → " + (!true) + "\n\n" +
+    "【三元表达式】\n" +
+    "  a > b ? \"a 大于 b\" : \"a 不大于 b\"  → " + (a > b ? "a 大于 b" : "a 不大于 b");
+  document.getElementById("out3").textContent = exprResult;
+
+  // =============================================
+  // ④ 流程控制
+  // =============================================
+  let score = 85;
+  let grade;
+  if (score >= 90)      grade = "优秀";
+  else if (score >= 80) grade = "良好";
+  else if (score >= 60) grade = "及格";
+  else                  grade = "不及格";
+
+  let day = new Date().getDay();
+  let dayName;
+  switch(day) {
+    case 0: dayName = "星期日"; break;
+    case 1: dayName = "星期一"; break;
+    case 2: dayName = "星期二"; break;
+    case 3: dayName = "星期三"; break;
+    case 4: dayName = "星期四"; break;
+    case 5: dayName = "星期五"; break;
+    default: dayName = "星期六";
+  }
+
+  let sum = 0;
+  for (let i = 1; i <= 10; i++) { sum += i; }
+
+  let evens = [], n2 = 1;
+  while (n2 <= 10) {
+    if (n2 % 2 === 0) evens.push(n2);
+    n2++;
+  }
+
+  document.getElementById("out4").textContent =
+    "【if-else】分数 " + score + " → 等级：" + grade + "\n\n" +
+    "【switch】今天是：" + dayName + "（getDay() = " + day + "）\n\n" +
+    "【for 循环】1 + 2 + ... + 10 = " + sum + "\n\n" +
+    "【while 循环】1~10 中的偶数：" + evens.join(", ");
+
+  // =============================================
+  // ⑤ 函数
+  // =============================================
+  function greet(personName) {
+    return "你好，" + personName + "！欢迎学习 JavaScript。";
+  }
+
+  const square = function(x) { return x * x; };
+
+  const add = (x, y) => x + y;
+
+  function power(base, exp) {
+    if (exp === undefined) exp = 2;
+    return Math.pow(base, exp);
+  }
+
+  function factorial(n) {
+    return n <= 1 ? 1 : n * factorial(n - 1);
+  }
+
+  document.getElementById("out5").textContent =
+    "【函数声明】greet(\"同学\")         → " + greet("同学") + "\n\n" +
+    "【函数表达式】square(7)            → " + square(7) + "\n\n" +
+    "【箭头函数】add(8, 5)              → " + add(8, 5) + "\n\n" +
+    "【默认参数】power(3)               → " + power(3) + "  （exp 默认为 2）\n" +
+    "           power(2, 10)            → " + power(2, 10) + "\n\n" +
+    "【递归】factorial(5) = 5!          → " + factorial(5) + "\n" +
+    "       factorial(10) = 10!         → " + factorial(10);
+</script>
+
+</body>
+</html>
